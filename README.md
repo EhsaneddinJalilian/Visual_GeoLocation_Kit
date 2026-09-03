@@ -202,6 +202,12 @@ Together, these metrics provide both an indication of typical error and a more i
 
 The curve shows the cumulative percentage of predictions falling within each geographic distance threshold, calculated from the exact per-image errors.
 
+### Error spread
+
+Distribution of errors per method, log scale, all points shown.
+
+![Error spread](sources/error_spread.png)
+
 ---
 
 ## GeoCLIP
