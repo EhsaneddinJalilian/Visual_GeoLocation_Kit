@@ -198,9 +198,10 @@ Together, these metrics provide both an indication of typical error and a more i
 
 ### Accuracy at Distance Thresholds
 
+The curve shows the cumulative percentage of predictions falling within each geographic distance threshold, calculated from the exact per-image errors.
+
 ![Accuracy at Distance Thresholds](sources/accuracy_at_distance.png)
 
-The curve shows the cumulative percentage of predictions falling within each geographic distance threshold, calculated from the exact per-image errors.
 
 ### Error spread
 
