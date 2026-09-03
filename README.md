@@ -144,41 +144,61 @@ The evaluation measures the geographic distance between each predicted location 
 
 ### Summary results
 
-| Method | Median error (km) | Mean error (km) | Within 200 km | Within 750 km |
-|---|---:|---:|---:|---:|
-| GeoCLIP | 256 | 1,077 | 46% | 76% |
-| StreetCLIP | 450 | 1,387 | 23% | 63% |
-| GAEA | 256 | 875 | 45% | 79% |
-| **GLOBE** | **187** | **830** | **52%** | **81%** |
+| Method | Images | Successful with GT | Successful without GT | Failed / Skipped | Mean error (km) | Median error (km) | Within 1 km | Within 25 km | Within 200 km | Within 750 km | Within 2500 km |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GeoCLIP | 353 | 351 | 2 | 0 | 1,076.89 | 255.81 | 7.4% | 16.0% | 46.4% | 76.4% | 90.3% |
+| StreetCLIP | 353 | 351 | 2 | 0 | 1,306.95 | 413.78 | 2.6% | 8.5% | 31.3% | 67.8% | 86.3% |
+| GAEA | 353 | 351 | 2 | 0 | 860.15 | 251.20 | 0.9% | 10.8% | 45.9% | 79.8% | 92.9% |
+| **GLOBE** | **353** | **348** | **2** | **3** | **778.49** | **167.71** | **4.9%** | **18.7%** | **53.7%** | **82.8%** | **93.1%** |
 
 ### Results at a glance
 
-For this 351-image experiment:
+For this **353-image experiment**:
 
 - **GLOBE achieved the best overall performance** among the four evaluated methods.
-- GLOBE had the **lowest median error: 187 km**.
-- GLOBE also had the **lowest mean error: 830 km**.
-- **52%** of GLOBE predictions were within **200 km** of the ground truth.
-- **81%** of GLOBE predictions were within **750 km**.
-- GAEA achieved the same median error as GeoCLIP (**256 km**) but a lower mean error (**875 km vs. 1,077 km**) and better performance within 750 km (**79% vs. 76%**).
-- StreetCLIP produced the weakest results in this experiment, which is consistent with its role in this toolkit as a **country-level zero-shot baseline** rather than a precise coordinate regression method.
+- GLOBE had the **lowest median error: 167.71 km**.
+- GLOBE also had the **lowest mean error: 778.49 km**.
+- **4.9%** of GLOBE predictions were within **1 km** of the ground truth.
+- **18.7%** of GLOBE predictions were within **25 km** of the ground truth.
+- **53.7%** of GLOBE predictions were within **200 km** of the ground truth.
+- **82.8%** of GLOBE predictions were within **750 km** of the ground truth.
+- **93.1%** of GLOBE predictions were within **2,500 km** of the ground truth.
+- GAEA had the second-lowest median error (**251.20 km**) and second-lowest mean error (**860.15 km**).
+- GAEA achieved **45.9%** within 200 km, **79.8%** within 750 km, and **92.9%** within 2,500 km.
+- GeoCLIP achieved **46.4%** within 200 km, **76.4%** within 750 km, and **90.3%** within 2,500 km.
+- StreetCLIP produced the weakest results overall, with a median error of **413.78 km**, a mean error of **1,306.95 km**, and **31.3%** of predictions within 200 km.
+- GeoCLIP, StreetCLIP, and GAEA each had **351 successful predictions with ground truth**, **2 successful predictions without ground truth**, and **0 failed or skipped predictions**.
+- GLOBE had **348 successful predictions with ground truth**, **2 successful predictions without ground truth**, and **3 failed or skipped predictions**.
 
 ### How to interpret the metrics
+
+**Images** is the total number of images processed by each method.
+
+**Successful with GT** is the number of successfully processed images for which a ground-truth location was available for geographic error evaluation.
+
+**Successful without GT** is the number of successfully processed images for which no ground-truth location was available.
+
+**Failed / Skipped** is the number of images that failed processing or were skipped.
 
 **Median error** is the middle prediction error after sorting all prediction errors. It is generally more robust to a small number of very large mistakes than the mean.
 
 **Mean error** is the average geographic distance between predicted and ground-truth locations. It is more strongly affected by extreme outliers.
 
-**Within 200 km** is the percentage of evaluated images whose predicted location was no more than 200 km from the ground truth.
+**Within 1 km** is the percentage of evaluated predictions whose predicted location was no more than 1 km from the ground truth.
 
-**Within 750 km** is the percentage of evaluated images whose predicted location was no more than 750 km from the ground truth.
+**Within 25 km** is the percentage of evaluated predictions whose predicted location was no more than 25 km from the ground truth.
 
-Together, these metrics provide both an indication of typical error and a more intuitive measure of how often a method produces geographically useful predictions.
+**Within 200 km** is the percentage of evaluated predictions whose predicted location was no more than 200 km from the ground truth.
+
+**Within 750 km** is the percentage of evaluated predictions whose predicted location was no more than 750 km from the ground truth.
+
+**Within 2500 km** is the percentage of evaluated predictions whose predicted location was no more than 2,500 km from the ground truth.
+
+Together, these metrics provide both an indication of typical error and a more intuitive measure of how often a method produces geographically useful predictions at different distance thresholds.
 
 ### Accuracy at Distance Thresholds
 
 ![Accuracy at Distance Thresholds](sources/accuracy_at_distance.png)
-
 
 The curve shows the cumulative percentage of predictions falling within each geographic distance threshold, calculated from the exact per-image errors.
 
