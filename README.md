@@ -206,7 +206,7 @@ The curve shows the cumulative percentage of predictions falling within each geo
 
 Distribution of errors per method, log scale, all points shown.
 
-![Error spread](sources/error_spread.png)
+![Error spread](sources/Error_spread.png)
 
 ---
 
